@@ -1,0 +1,63 @@
+# Data (raw + processed)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Experiment artifacts
+experiments/*.csv
+experiments/*.db
+experiments/*.sqlite
+experiments/*.parquet
+!experiments/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Model artifacts
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.h5
+models_artifacts/
+
+# Coverage / pytest
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/

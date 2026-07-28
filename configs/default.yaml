@@ -1,0 +1,56 @@
+# Default experiment config — scientifically honest baselines first.
+# IMPORTANT: This system is for research/education. Equity returns are noisy;
+# expect models to often fail to beat simple baselines out-of-sample.
+
+data:
+  tickers:
+    - SPY
+    - AAPL
+    - MSFT
+    - GOOGL
+    - AMZN
+  start: "2015-01-01"
+  end: null  # null = today
+  interval: "1d"
+  cache: true
+
+features:
+  # Price/volume only by default (no fundamentals/macro → lower leakage risk)
+  include_fundamentals: false
+  include_macro: false
+  rsi_period: 14
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  ma_windows: [5, 10, 20, 50, 200]
+  vol_windows: [5, 10, 20]
+  return_lags: [1, 2, 3, 5, 10, 20]
+  volume_ma_windows: [5, 20]
+
+labels:
+  # Primary research target: next-day excess/simple return
+  horizon: 1  # 1, 5, or 20 typical
+  task: "regression"  # regression | classification
+  # For classification: label = 1 if forward return > threshold
+  direction_threshold: 0.0
+
+backtest:
+  # Walk-forward / expanding window — NEVER shuffle time series
+  scheme: "expanding"  # expanding | rolling
+  train_min_periods: 504  # ~2 years of trading days
+  test_periods: 63       # ~1 quarter per fold
+  purge_periods: 0       # set to horizon-1 for overlapping labels if needed
+  embargo_periods: 0
+  step: null             # null = same as test_periods
+
+model:
+  name: "ridge"  # ridge | logistic | xgboost | lightgbm | naive_persist
+  params: {}
+
+evaluation:
+  risk_free_rate_annual: 0.0
+  trading_days_per_year: 252
+
+experiment:
+  log_path: "experiments/runs.csv"
+  notes: ""

@@ -1,0 +1,34 @@
+# Core
+numpy>=1.24
+pandas>=2.0
+scipy>=1.11
+
+# Data
+yfinance>=0.2.40
+
+# ML baselines + boosting
+scikit-learn>=1.3
+xgboost>=2.0
+lightgbm>=4.0
+
+# Config / CLI
+pyyaml>=6.0
+click>=8.1
+tqdm>=4.66
+
+# Persistence / logging
+joblib>=1.3
+
+# Testing
+pytest>=7.4
+pytest-cov>=4.1
+
+# Notebooks / EDA (optional)
+matplotlib>=3.7
+seaborn>=0.13
+jupyter>=1.0
+
+# Optional deep learning (install only if you use LSTM/TFT)
+# torch>=2.0
+# pytorch-lightning>=2.0
+# pytorch-forecasting>=1.0
